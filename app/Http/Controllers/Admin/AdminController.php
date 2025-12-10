@@ -25,4 +25,10 @@ class AdminController extends Controller
 
         return view('admin.dashboard', compact('totalProducts', 'newOrders', 'activeAdmins'));
     }
+
+    public function pesanan()
+    {
+        $orders = Order::latest()->get();
+        return view('admin.pesanan', compact('orders'));
+    }
 }

@@ -17,6 +17,9 @@ class Order extends Model
         'alamat',
         'telepon',
         'status',
+        'midtrans_order_id',
+        'snap_token',
+        'payment_status',
     ];
 
     // Relasi ke user

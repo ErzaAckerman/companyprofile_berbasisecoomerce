@@ -6,6 +6,9 @@ use App\Http\Controllers\CartController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\ProductController as AdminProductController;
 use Illuminate\Support\Facades\Route;
+// 💳 Checkout
+use App\Http\Controllers\CheckoutController;
+use App\Http\Controllers\PaymentCallbackController;
 
 // 🏠 Halaman utama (user)
 Route::get('/', [ProductController::class, 'index'])->name('products.index');
@@ -17,8 +20,9 @@ Route::get('/cart', [CartController::class, 'index'])->name('cart.index');
 Route::delete('/cart/remove/{id}', [CartController::class, 'remove'])->name('cart.remove');
 Route::post('/cart/update/{id}', [CartController::class, 'updateQty'])->name('cart.update');
 
-// 💳 Checkout
-use App\Http\Controllers\CheckoutController;
+
+
+Route::post('/payment/callback', [PaymentCallbackController::class, 'handle']);
 
 // 💳 Checkout
 Route::middleware('auth')->group(function () {
